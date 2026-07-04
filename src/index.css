@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply font-sans;
+  }
+  /* حالت فوکوس یکنواخت برای دسترسی‌پذیری کیبورد */
+  :focus-visible {
+    @apply outline outline-2 outline-accent outline-offset-2 rounded-lg;
+  }
+}
+
+@layer utilities {
+  .tabular-fa {
+    font-variant-numeric: tabular-nums;
+  }
+}
