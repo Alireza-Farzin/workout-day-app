@@ -16,7 +16,7 @@ export function ExerciseCard({ exercise, index, onOpen }: ExerciseCardProps) {
 
   return (
     <li
-      className="animate-rise overflow-hidden rounded-card border border-line bg-surface shadow-card dark:border-line-dark dark:bg-surface-dark dark:shadow-cardDark motion-reduce:animate-none"
+      className="animate-rise overflow-hidden  rounded-card border border-line bg-surface shadow-card dark:border-line-dark dark:bg-surface-dark dark:shadow-cardDark motion-reduce:animate-none"
       style={{ animationDelay: `${index * 60}ms` }}
     >
       <button

@@ -12,7 +12,7 @@ export default function WorkoutPage() {
   const { activeExercise, openExercise, closeExercise } = useExerciseSheet();
 
   return (
-    <div dir="rtl" lang="fa" className="min-h-screen bg-paper pb-12 text-ink dark:bg-paper-dark dark:text-ink-dark">
+    <div dir="rtl" lang="fa" className="min-h-screen bg-paper pb-12 text-ink dark:bg-paper-dark dark:text-ink-dark p-3 flex flex-col gap-4">
       <Header
         dayTitle={workoutDay.day_title}
         focus={workoutDay.focus}
@@ -21,7 +21,7 @@ export default function WorkoutPage() {
         onToggleTheme={toggleTheme}
       />
 
-      <main className="mx-auto max-w-3xl px-3.5">
+      <main className="mx-auto max-w-3xl">
         <ExerciseList exercises={workoutDay.exercises} onOpenExercise={openExercise} />
       </main>
 

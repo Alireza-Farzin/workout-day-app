@@ -8,7 +8,7 @@ interface ExerciseListProps {
 
 export function ExerciseList({ exercises, onOpenExercise }: ExerciseListProps) {
   return (
-    <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 ">
       {exercises.map((exercise, index) => (
         <ExerciseCard key={exercise.id} exercise={exercise} index={index} onOpen={onOpenExercise} />
       ))}

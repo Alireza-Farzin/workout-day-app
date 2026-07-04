@@ -6,6 +6,7 @@ import { Badge } from "@/features/workout/components/Badge";
 import { ExerciseImage } from "@/features/workout/components/ExerciseImage";
 import { useDialogDismiss } from "@/features/workout/hooks/useDialogDismiss";
 import { formatRest, toFa } from "@/features/workout/utils/format";
+import { HiOutlineLightBulb } from "react-icons/hi";
 
 interface ExerciseSheetProps {
   exercise: Exercise;
@@ -23,7 +24,7 @@ export function ExerciseSheet({ exercise, onClose }: ExerciseSheetProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex animate-fadeIn items-end justify-center bg-black/55 backdrop-blur-[2px] sm:items-center motion-reduce:animate-none"
+      className="fixed inset-0  z-50 flex animate-fadeIn items-end justify-center bg-black/55 backdrop-blur-[2px] sm:items-center motion-reduce:animate-none"
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
     >
       <div
@@ -32,7 +33,7 @@ export function ExerciseSheet({ exercise, onClose }: ExerciseSheetProps) {
         aria-modal="true"
         aria-label={`جزئیات حرکت ${exercise.name_fa}`}
         tabIndex={-1}
-        className="relative max-h-[92vh] w-full max-w-xl animate-slideUp overflow-y-auto rounded-t-sheet bg-paper text-ink dark:bg-paper-dark dark:text-ink-dark sm:max-h-[88vh] sm:rounded-sheet motion-reduce:animate-none"
+        className="relative max-h-[92vh] px-3 w-full max-w-xl animate-slideUp overflow-y-auto rounded-t-sheet bg-paper text-ink dark:bg-paper-dark dark:text-ink-dark sm:max-h-[88vh] sm:rounded-sheet motion-reduce:animate-none"
       >
         <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-line dark:bg-line-dark sm:hidden" />
 
@@ -52,7 +53,7 @@ export function ExerciseSheet({ exercise, onClose }: ExerciseSheetProps) {
         >
           {exercise.video_url && (
             <video
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover !rounded"
               src={exercise.video_url}
               poster={exercise.image_url}
               controls
@@ -81,8 +82,8 @@ export function ExerciseSheet({ exercise, onClose }: ExerciseSheetProps) {
           </div>
 
           <section className="mb-4.5">
-            <h4 className="mb-2 text-[13px] font-bold text-inkSoft dark:text-inkSoft-dark">عضلات درگیر</h4>
-            <div className="flex flex-wrap gap-2">
+            <h4 className="my-2 text-[13px] font-bold text-inkSoft dark:text-inkSoft-dark">عضلات درگیر</h4>
+            <div className="flex flex-wrap gap-2 mb-4">
               {exercise.muscles.map((muscle, index) => (
                 <Chip key={muscle} label={muscle} emphasis={index === 0} />
               ))}
@@ -90,14 +91,14 @@ export function ExerciseSheet({ exercise, onClose }: ExerciseSheetProps) {
           </section>
 
           {exercise.tip && (
-            <section className="mb-4.5 flex gap-2 rounded-2xl border border-dashed border-accent/40 bg-accent/[0.08] p-3">
-              <span aria-hidden="true">💡</span>
+            <section className="mb-4.5 flex gap-2 items-center rounded-2xl border border-dashed border-accent/40 bg-accent/[0.08] p-3">
+              <span aria-hidden="true"><HiOutlineLightBulb /></span>
               <p className="m-0 text-[13.5px] leading-8">{exercise.tip}</p>
             </section>
           )}
 
-          <section>
-            <h4 className="mb-2 text-[13px] font-bold text-inkSoft dark:text-inkSoft-dark">مراحل اجرا</h4>
+          <section >
+            <h4 className="my-4 text-[13px] font-bold text-inkSoft dark:text-inkSoft-dark">مراحل اجرا</h4>
             <ol className="flex flex-col gap-3">
               {exercise.instructions_fa.map((step, index) => (
                 <li key={index} className="flex items-start gap-2.5">
